@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="success-container">
+        <h1>🎉 Order Placed Successfully!</h1>
+        <p>Order ID: {{ order_id }}</p>
+        <p>Total Amount: ₹{{ total }}</p>
+        <a href="/">Back to Menu</a>
+    </div>
+</body>
+</html>

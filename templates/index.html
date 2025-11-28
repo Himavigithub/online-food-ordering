@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flavors By Hima</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>Flavors By Hima</header>
+
+    <!-- Cart Button -->
+    <button onclick="openCart()" style="position: fixed; top: 20px; right: 20px; background:#ff6b81; color:white; border:none; padding:12px 20px; border-radius:25px; cursor:pointer;">
+        Cart
+    </button>
+
+    <!-- Menu Cards -->
+    <div class="menu-container">
+        {% for item in menu %}
+        <div class="menu-card">
+            <h3>{{ item['item_name'] }}</h3>
+            <p>₹{{ item['price'] }}</p>
+            <p>{{ item['category'] }}</p>
+            <form method="POST" action="/add_to_cart">
+                <input type="hidden" name="item_id" value="{{ item['item_id'] }}">
+                <input type="hidden" name="name" value="{{ item['item_name'] }}">
+                <input type="hidden" name="price" value="{{ item['price'] }}">
+                <button type="submit">Add to Cart</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Sliding Cart Panel -->
+    <div class="cart-panel">
+        <span class="close-btn" onclick="closeCart()">×</span>
+        <h2>Your Cart</h2>
+        {% if cart %}
+            {% for id, item in cart.items() %}
+            <div class="cart-item">
+                <span>{{ item.name }}</span>
+                <span>₹{{ item.price }} x {{ item.quantity }}</span>
+            </div>
+            {% endfor %}
+            <h3>Total: ₹{{ total }}</h3>
+            <form method="POST" action="/checkout">
+                <button class="checkout-btn">Place Order</button>
+            </form>
+        {% else %}
+            <p style="text-align:center; margin-top:20px;">Cart is empty!</p>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
